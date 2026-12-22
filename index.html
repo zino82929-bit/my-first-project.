@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZinouTools — a clean collection of useful, free browser-based tools.">
+  <title>ZinouTools — Simple tools, right in your browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ZinouTools home"><span class="brand-mark">Z</span> ZinouTools</a>
+    <span class="top-note">Free · Private · No sign-up</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">YOUR EVERYDAY TOOLKIT</p>
+      <h1>Small tools.<br><span>Big convenience.</span></h1>
+      <p class="intro">A simple collection of useful tools that run directly in your browser. No account, no uploads, no fuss.</p>
+      <div class="tool-count"><span class="status-dot"></span> 5 tools available</div>
+    </section>
+
+    <nav class="tabs" aria-label="Tools">
+      <button class="tab active" data-tool="counter">Text counter</button>
+      <button class="tab" data-tool="case">Text case</button>
+      <button class="tab" data-tool="password">Password generator</button>
+      <button class="tab" data-tool="qr">QR code</button>
+      <button class="tab" data-tool="copy">Quick notes</button>
+    </nav>
+
+    <section class="workspace">
+      <div class="panel active" id="counter">
+        <div class="panel-heading"><div><p class="eyebrow">01 / TEXT</p><h2>Text counter</h2><p>Count words, characters and lines instantly.</p></div><span class="panel-icon">Aa</span></div>
+        <textarea id="counterInput" placeholder="Start typing or paste your text here..." aria-label="Text to count"></textarea>
+        <div class="stats">
+          <div class="stat"><strong id="words">0</strong><span>Words</span></div>
+          <div class="stat"><strong id="chars">0</strong><span>Characters</span></div>
+          <div class="stat"><strong id="charsNoSpace">0</strong><span>No spaces</span></div>
+          <div class="stat"><strong id="lines">0</strong><span>Lines</span></div>
+        </div>
+        <button class="secondary" id="clearText">Clear text</button>
+      </div>
+
+      <div class="panel" id="case">
+        <div class="panel-heading"><div><p class="eyebrow">02 / TEXT</p><h2>Text case converter</h2><p>Change the capitalization of your text.</p></div><span class="panel-icon">Aa</span></div>
+        <textarea id="caseInput" placeholder="Enter text to convert..." aria-label="Text to convert"></textarea>
+        <div class="button-row">
+          <button class="primary caseBtn" data-case="upper">UPPERCASE</button>
+          <button class="secondary caseBtn" data-case="lower">lowercase</button>
+          <button class="secondary caseBtn" data-case="title">Title Case</button>
+          <button class="secondary caseBtn" data-case="sentence">Sentence case</button>
+        </div>
+        <div class="result-wrap"><label for="caseOutput">Result</label><textarea id="caseOutput" readonly placeholder="Your converted text appears here..."></textarea><button class="secondary" data-copy="caseOutput">Copy result</button></div>
+      </div>
+
+      <div class="panel" id="password">
+        <div class="panel-heading"><div><p class="eyebrow">03 / SECURITY</p><h2>Password generator</h2><p>Create a random password locally in your browser.</p></div><span class="panel-icon">✳</span></div>
+        <label for="length">Password length <strong id="lengthValue">16</strong></label>
+        <input type="range" id="length" min="8" max="40" value="16">
+        <div class="checks">
+          <label><input type="checkbox" id="upper" checked> Uppercase letters</label>
+          <label><input type="checkbox" id="lower" checked> Lowercase letters</label>
+          <label><input type="checkbox" id="numbers" checked> Numbers</label>
+          <label><input type="checkbox" id="symbols" checked> Symbols</label>
+        </div>
+        <button class="primary" id="generate">Generate password</button>
+        <div class="result-wrap"><label for="passwordOutput">Your password</label><div class="password-result"><input id="passwordOutput" readonly placeholder="Click generate"><button class="secondary" data-copy="passwordOutput">Copy</button></div></div>
+        <p class="hint">Tip: use a unique password for every account. This tool does not store or send your password.</p>
+      </div>
+
+      <div class="panel" id="qr">
+        <div class="panel-heading"><div><p class="eyebrow">04 / SHARING</p><h2>QR code generator</h2><p>Turn a link or short message into a QR code.</p></div><span class="panel-icon">▦</span></div>
+        <label for="qrInput">Text or URL</label>
+        <input id="qrInput" type="text" placeholder="https://example.com">
+        <button class="primary" id="makeQr">Create QR code</button>
+        <div class="qr-result" id="qrResult"><p class="hint">Your QR code will appear here.</p></div>
+        <p class="hint">QR generation uses a public QR service. Do not enter private information.</p>
+      </div>
+
+      <div class="panel" id="copy">
+        <div class="panel-heading"><div><p class="eyebrow">05 / PRODUCTIVITY</p><h2>Quick notes</h2><p>Write a note and copy it when you need it.</p></div><span class="panel-icon">✎</span></div>
+        <textarea id="notes" placeholder="Write a quick note..."></textarea>
+        <div class="button-row"><button class="primary" id="saveNote">Save on this device</button><button class="secondary" id="copyNote">Copy note</button><button class="secondary" id="clearNote">Clear</button></div>
+        <p class="hint" id="noteStatus">Notes are stored only in this browser on this device.</p>
+      </div>
+    </section>
+    <footer><span>© 2026 ZinouTools</span><span>Made to be simple.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
